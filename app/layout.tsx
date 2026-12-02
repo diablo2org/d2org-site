@@ -47,6 +47,7 @@ export const metadata: Metadata = {
   description: site.description,
   openGraph: { siteName: site.name, type: "website", locale: "en" },
   twitter: { card: "summary_large_image" },
+  verification: { other: { "msvalidate.01": "D40FF0FD35824C38B250B3CFD592195C" } },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
