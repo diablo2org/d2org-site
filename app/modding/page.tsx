@@ -13,13 +13,20 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Modding",
   description:
-    "Learn to mod Diablo II: file guides for every data file, tutorials by topic, the Phrozen Keep's tools and mods, and how to mod with an AI assistant.",
+    "Learn to mod Diablo II: file guides for every data file, tutorials by topic, the Phrozen Keep's tools and mods, and how to mod with an AI assistant through D2-MCP.",
   path: "/modding",
 });
 
 const link = "text-gold-300 underline decoration-gold-700 hover:text-ember-400";
 
 // Tutorial categories in roughly the order a new modder needs them.
+// Starter prompts for D2-MCP. Each is answered by tools on the public server.
+const PROMPTS = [
+  'I\'m modding 1.13c. Explain what the "srvdofunc" column in Skills.txt does, quote the file guide, and show me its value for Frozen Orb.',
+  "Compare the Whirlwind row in Skills.txt across every patch you have. Which columns changed, and in which patch?",
+  "Find where D2MOO calculates crushing blow damage, then the same logic in the 1.13c decompiled binaries. Do they match? Cite the file and function.",
+];
+
 const TOPICS = [
   "tutorials-mod-setup",
   "general-tutorials",
@@ -60,9 +67,9 @@ export default function ModdingPage() {
     .slice(0, 6);
   const files = downloadStats();
   const jump = [
+    { href: "#ai", label: "Mod with AI" },
     { href: "#file-guides", label: "File guides" },
     { href: "#tutorials", label: "Tutorials" },
-    { href: "#ai", label: "Modding with AI" },
     { href: "#downloads", label: "Tools and downloads" },
   ];
 
@@ -82,6 +89,52 @@ export default function ModdingPage() {
           ))}
         </nav>
       </PageHeader>
+
+      <Section
+        id="ai"
+        title="Mod with an AI assistant"
+        lead="Connect D2-MCP and your assistant looks things up instead of guessing: the file guides, the data tables of every patch, the reconstructed source and the decompiled binaries."
+      >
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="grid content-start gap-4 text-stone-300">
+            <p>
+              <Link href="/tools/d2-mcp" className={link}>D2-MCP</Link> is an open-source MCP server of Diablo II modding tools, for
+              Legacy 1.00 to 1.14d and Resurrected. The public server is free, needs no key and is read-only. Every answer says which
+              game version it&apos;s about.
+            </p>
+            <p>
+              In Claude, open Settings, then Connectors, then Add custom connector, and paste the URL. Any other MCP client can add it as
+              a remote server using streamable HTTP.
+            </p>
+            <p className="flex flex-wrap gap-x-6 gap-y-2">
+              <Link href={href("agentic-modding") ?? "/modding/agentic-modding"} className="inline-flex items-center gap-2 font-semibold text-gold-400 hover:text-ember-400">
+                Setup and full workflows <ArrowRight className="size-3.5" />
+              </Link>
+              <Link href={href("modding-with-ai") ?? "/modding/modding-with-ai"} className="inline-flex items-center gap-2 font-semibold text-gold-400 hover:text-ember-400">
+                The knowledge base as a Claude Code skill <ArrowRight className="size-3.5" />
+              </Link>
+            </p>
+          </div>
+          <div className="panel min-w-0 rounded-sm p-4">
+            <p className="mb-2 font-ui text-[0.8125rem] tracking-[0.14em] text-stone-400 uppercase">Public server</p>
+            <pre className="overflow-x-auto font-mono text-[0.78rem] leading-relaxed text-stone-200">
+              <code>https://mcp.diablo2.org</code>
+            </pre>
+            <p className="mt-4 mb-2 font-ui text-[0.8125rem] tracking-[0.14em] text-stone-400 uppercase">Claude Code</p>
+            <pre className="overflow-x-auto font-mono text-[0.78rem] leading-relaxed text-stone-200">
+              <code>claude mcp add --transport http d2 https://mcp.diablo2.org</code>
+            </pre>
+          </div>
+        </div>
+        <h3 className="mt-8 mb-3 font-ui text-[0.8125rem] tracking-[0.14em] text-stone-400 uppercase">Prompts to start with</h3>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {PROMPTS.map((p) => (
+            <li key={p} className="panel min-w-0 rounded-sm p-4">
+              <p className="font-mono text-[0.78rem] leading-relaxed text-stone-200">{p}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section
         id="file-guides"
@@ -115,30 +168,6 @@ export default function ModdingPage() {
           <Link href="/kb/tutorials-1-00-1-06" className={link}>1.00 to 1.06</Link>, and the{" "}
           <Link href="/knowledge#reference" className={link}>reference charts and research</Link>.
         </p>
-      </Section>
-
-      <Section id="ai" title="Modding with AI" lead="Most new mods are made with an assistant open alongside. Give it the knowledge base, so it reads the file guides instead of guessing.">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="grid content-start gap-4 text-stone-300">
-            <p>
-              The Claude Code skill teaches your assistant to check your game version, find the right file guide, and cite it for every
-              change. Every article is also available as plain markdown for any other assistant.
-            </p>
-            <p>
-              <Link href={href("modding-with-ai") ?? "/modding/modding-with-ai"} className="inline-flex items-center gap-2 font-semibold text-gold-400 hover:text-ember-400">
-                Read the guide, with prompts that work <ArrowRight className="size-3.5" />
-              </Link>
-            </p>
-          </div>
-          <div className="panel min-w-0 rounded-sm p-4">
-            <p className="mb-2 font-ui text-[0.8125rem] tracking-[0.14em] text-stone-400 uppercase">Install the skill in your mod folder</p>
-            <pre className="overflow-x-auto font-mono text-[0.78rem] leading-relaxed text-stone-200">
-              <code>{`mkdir -p .claude/skills/diablo2-modding
-curl -o .claude/skills/diablo2-modding/SKILL.md \\
-  https://diablo2.org/ai/skills/diablo2-modding/SKILL.md`}</code>
-            </pre>
-          </div>
-        </div>
       </Section>
 
       <Section

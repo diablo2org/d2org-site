@@ -1,4 +1,4 @@
-import type { Tool, ToolCategory } from "@/lib/types";
+import { GAME_VERSIONS, type Tool, type ToolCategory } from "@/lib/types";
 
 export const toolCategories: Record<
   ToolCategory,
@@ -253,6 +253,23 @@ export const tools: Tool[] = [
     tags: ["reverse engineering", "source", "reimplementation", "d2common", "d2game", "code modding", "phrozen keep"],
     related: ["history:phrozen-keep", "modding:how-mods-work", "tool:d2template"],
     sources: [{ label: "GitHub README", url: "https://github.com/ThePhrozenKeep/D2MOO" }],
+  },
+  {
+    slug: "d2-mcp",
+    name: "D2-MCP",
+    category: "modding",
+    summary:
+      "Diablo II modding tools as an open-source MCP server, so an AI assistant can look things up instead of guessing. Free public server at mcp.diablo2.org.",
+    description:
+      "D2-MCP answers questions such as what a column in a data file does, what a row holds in each patch, where a function is defined in the game's reconstructed source, and what a patch's binary really does. Every result says which game version it's about. Its tools cover the knowledge base and file guides, the data tables by patch, reconstructed source code, decompiled binaries, drop odds, breakpoints, mod linting, MPQ archives and string tables, sprites and character saves. The public server at https://mcp.diablo2.org is free, needs no key or sign-in, and is read-only. It offers every tool except the mod check, archive, sprite and save tools, which work on files on your own disk and need a local install. It covers Legacy Diablo II from 1.00 to 1.14d, and Resurrected. MIT licensed.",
+    status: "active",
+    website: "https://mcp.diablo2.org",
+    source: "https://github.com/diablo2org/D2-MCP",
+    openSource: true,
+    versions: [...GAME_VERSIONS],
+    tags: ["mcp", "ai", "agent", "llm", "claude", "model context protocol", "data tables", "decompiled", "ghidra", "lint", "drop calculator", "breakpoints", "mpq", "d2s", "resurrected", "python"],
+    related: ["modding:agentic-modding", "modding:modding-with-ai", "tool:d2moo"],
+    sources: [{ label: "GitHub README", url: "https://github.com/diablo2org/D2-MCP" }],
   },
   {
     slug: "d2template",
