@@ -270,6 +270,7 @@ export const tools: Tool[] = [
     tags: ["mcp", "ai", "agent", "llm", "claude", "model context protocol", "data tables", "decompiled", "ghidra", "lint", "drop calculator", "breakpoints", "mpq", "d2s", "resurrected", "python"],
     related: ["modding:agentic-modding", "modding:modding-with-ai", "tool:d2moo"],
     sources: [{ label: "GitHub README", url: "https://github.com/diablo2org/D2-MCP" }],
+    lastVerified: "2026-12",
   },
   {
     slug: "d2template",
